@@ -9,16 +9,16 @@ const App = () => {
     ..."abcdefghijklmnopqrstuvwxyz", // lowercase
     ..."0123456789", // numbers
     ..."!@#$%^&*()-_=+[]{}|;:,.<>?/", // special characters
+    ..."ابتثجحخدذرزسشصضطظعغفقكلمنهوي",
+    ..."アイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホマミムメモヤユヨラリルレロワヲン",// Japanese Katakana characters
+    ..."あいうえおかきくけこさしすせそたちつてとなにぬねのはひふへほまみむめもやゆよらりるれろわをん",// Japanese Hiragana characters
   ];
-  // console.log(charsArray)
   const copyHandler = (_) =>{
      if(copyStatus){
        navigator.clipboard.writeText(inputPassword)
-       toast.success("Copied",{position:"bottom-center"})
+       toast.success("Copied")
       }
-      else toast.error("generate a password before press copy", {
-          position: "bottom-center",
-        });
+      else toast.error("generate a password before press copy");
       }
   const generator = () => {
     let password = "";
@@ -28,7 +28,6 @@ const App = () => {
         password += charsArray[random];
       }
     });
-    console.log(password.length);
     setInputPassword(password);
     setcopyStatus(true);
   };
@@ -47,7 +46,7 @@ const App = () => {
           onClick={generator}
           className="bg-blue-500 text-white px-4 w-full py-2 rounded-lg hover:bg-blue-600 transition duration-200"
         >
-          Generate
+          { inputPassword.length? "Regenerate":"Generate"}
         </button>
         <button
           onClick={copyHandler}
